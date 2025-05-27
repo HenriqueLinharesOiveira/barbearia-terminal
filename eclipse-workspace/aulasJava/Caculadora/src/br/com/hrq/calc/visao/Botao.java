@@ -14,6 +14,6 @@ public class Botao  extends JButton{
 		setFont(new Font("courier",Font.CENTER_BASELINE,23));
 		setOpaque(true);
 	   setBackground(cor);
-	   setBorder(BorderFactory.createLineBorder( new Color(69,69,69)));
+	   setBorder(BorderFactory.createLineBorder( new Color(69,69,69	)));
 	}
 }

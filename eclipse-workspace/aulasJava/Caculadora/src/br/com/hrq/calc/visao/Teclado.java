@@ -19,7 +19,7 @@ public class Teclado extends JPanel implements ActionListener {
 	private final Color CINZA_CLARO = new Color(126,129,130);
 	private final Color AZUL_RIO = new Color(12	,139,146);
 	
-	public Teclado() {
+	public Teclado() {	
 		setLayout(new GridLayout(4,5));
 		
 		GridBagLayout layout = new GridBagLayout();

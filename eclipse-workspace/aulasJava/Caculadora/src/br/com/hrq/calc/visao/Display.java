@@ -15,7 +15,7 @@ import br.com.hrq.calc.modelo.MemoriaObservador;
 public class Display  extends JPanel implements MemoriaObservador {
 	
 	private final JLabel label;
-	
+		
 	
 	public Display() {		
 		Memoria.getInstancia().adicionaObservador(this);
