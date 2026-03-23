@@ -13,11 +13,10 @@ import barbearia.utils.Conexao;
 
 public class ClienteDAO {
 
-	public void inserir(Cliente c) throws SQLException{
+	public void inserir(Cliente c) throws SQLException {
 		String sql = "INSERT INTO cliente(nome, email, telefone, servico) VALUES (?,?,?,?)";
-		
-		try(Connection conn = Conexao.conecta();
-				PreparedStatement stmt = conn.prepareStatement(sql)){
+
+		try (Connection conn = Conexao.conecta(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, c.getNome());
 			stmt.setString(2, c.getEmail());
 			stmt.setString(3, c.getTelefone());
@@ -25,21 +24,21 @@ public class ClienteDAO {
 			stmt.executeUpdate();
 		}
 	}
-	
-	public List<Cliente> listarTodos() throws SQLException{
+
+	public List<Cliente> listarTodos() throws SQLException {
 		List<Cliente> lista = new ArrayList<>();
 		String sql = "SELECT * FROM cliente";
-		try(Connection conn = Conexao.conecta();
+		try (Connection conn = Conexao.conecta();
 				Statement stmt = conn.createStatement();
-					ResultSet rs = stmt.executeQuery(sql)){
-			while(rs.next()) { 
+				ResultSet rs = stmt.executeQuery(sql)) {
+			while (rs.next()) {
 				Cliente c = new Cliente(sql, sql, sql, sql);
 				c.setId(rs.getInt("id"));
 				c.setNome(rs.getString("nome"));
 				c.setEmail(rs.getString("email"));
 				c.setTelefone(rs.getString("telefone"));
 				c.setServico(rs.getString("servico"));
-				 lista.add(c);
+				lista.add(c);
 			}
 		}
 		return lista;

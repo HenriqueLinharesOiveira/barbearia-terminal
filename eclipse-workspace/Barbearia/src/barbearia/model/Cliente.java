@@ -1,21 +1,20 @@
 package barbearia.model;
 
 public class Cliente {
-		
+
 	private int id;
 	private String nome;
 	private String email;
 	private String telefone;
 	private String servico;
-	
-	public Cliente(String nome, String email,  String telefone, String servico){
+
+	public Cliente(String nome, String email, String telefone, String servico) {
 		this.nome = nome;
 		this.email = email;
 		this.telefone = telefone;
 		this.servico = servico;
 	}
 
-	
 	public int getId() {
 		return id;
 	}
